@@ -1,0 +1,114 @@
+
+name: Hydrogen Autonomous Developer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  developer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout full repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Run Gemini Coding Agent
+        uses: google-github-actions/run-gemini-cli@v0
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          settings: |
+            {
+              "model": {
+                "name": "hydrogen-xhigh"
+              },
+              "modelConfigs": {
+                "aliases": {
+                  "hydrogen-xhigh": {
+                    "modelConfig": {
+                      "model": "gemini-4-hydrogen",
+                      "generateContentConfig": {
+                        "thinkingConfig": {
+                          "thinkingLevel": "XHIGH"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          prompt: |
+            You are an autonomous senior software engineering agent.
+
+            MAIN PROJECT INSTRUCTIONS:
+            Read PROJECT.md completely before doing anything.
+
+            REPOSITORY ACCESS:
+            You can inspect and modify multiple files and directories.
+            You are not restricted to one file.
+            Use the available file and shell tools.
+
+            WORK METHOD:
+
+            PHASE 1 - INSPECTION
+            - Inspect the repository structure.
+            - Read project documentation.
+            - Understand the existing architecture.
+            - Identify missing features and problems.
+
+            PHASE 2 - PLANNING
+            - Create WORK_PLAN.md.
+            - Divide the entire project into small tasks.
+            - Define completion criteria for every task.
+            - Never implement a large project in one rushed operation.
+
+            PHASE 3 - IMPLEMENTATION
+            - Work on one task at a time.
+            - Make complete, carefully reviewed changes.
+            - Create all required files and directories.
+            - Preserve existing functionality.
+            - Update the work plan after every completed task.
+            - Do not mark unfinished tasks as complete.
+
+            PHASE 4 - TESTING
+            - Inspect package and project configuration.
+            - Run appropriate tests and builds.
+            - Read actual errors.
+            - Fix errors before moving forward.
+            - Repeat testing after important changes.
+
+            PHASE 5 - FINAL REVIEW
+            - Inspect all modified files.
+            - Check for missing requirements.
+            - Verify the project builds where possible.
+            - Create REPORT.md.
+            - Include completed tasks, failed tests,
+              remaining work and an honest estimated percentage.
+            - Never claim unverified success.
+
+            IMPORTANT:
+            Work carefully, not quickly.
+            Do not skip stages to save time.
+            Do not replace real implementation with placeholders.
+            Do not stop just because one feature works.
+            Continue until all feasible project tasks are completed.
+
+            When finished, write AGENT_DONE.md.
+            Then terminate the coding session.
+            Do not start another implementation cycle.
+
+      - name: Save all project changes
+        if: always()
+        run: |
+          git config user.name "Hydrogen Agent"
+          git config user.email "hydrogen-agent@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Hydrogen: complete project development"
+            git push
+          fi

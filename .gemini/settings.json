@@ -1,0 +1,20 @@
+{
+  "model": {
+    "name": "hydrogen-xhigh"
+  },
+  "modelConfigs": {
+    "aliases": {
+      "hydrogen-xhigh": {
+        "modelConfig": {
+          "model": "gemini-4-hydrogen",
+          "generateContentConfig": {
+            "thinkingConfig": {
+              "thinkingLevel": "XHIGH"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
